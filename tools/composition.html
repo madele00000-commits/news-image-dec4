@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1024px; height: 1024px; }
+  body {
+    background: linear-gradient(180deg, #0d1c31 0%, #0a1626 46%);
+    color: #f5f2ea;
+    font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    width: 1024px; height: 1024px;
+    padding: 40px;
+    display: flex; flex-direction: column;
+  }
+  /* masthead */
+  .masthead {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding-bottom: 14px;
+    border-bottom: 3px solid #f6c453;
+  }
+  .title {
+    font-size: 52px; font-weight: 900; letter-spacing: 3px; line-height: 1;
+    color: #f5f2ea;
+  }
+  .kicker {
+    margin-top: 8px; font-size: 15px; font-weight: 700; letter-spacing: 6px;
+    color: #5f7a97;
+  }
+  .dateblock { text-align: right; }
+  .weekday {
+    font-size: 16px; font-weight: 700; letter-spacing: 5px; color: #59a6ff;
+  }
+  .date {
+    font-size: 30px; font-weight: 900; letter-spacing: 1px; color: #f6c453;
+    margin-top: 4px;
+  }
+  /* grid */
+  .grid {
+    flex: 1; min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .panel {
+    position: relative; min-height: 0;
+    background: #122540;
+    border: 1px solid #1d3a5c;
+    border-top: 4px solid var(--accent);
+    border-radius: 10px;
+    padding: 11px 15px 12px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+  .art {
+    height: 90px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .art svg { height: 88px; width: auto; }
+  .region {
+    margin-top: 7px;
+    font-size: 11.5px; font-weight: 800; letter-spacing: 2px;
+    color: var(--accent);
+  }
+  .headline {
+    margin-top: 4px;
+    font-size: 22px; font-weight: 900; line-height: 1.05;
+    color: #f5f2ea;
+  }
+  .sub {
+    margin-top: 7px;
+    font-size: 13.5px; font-weight: 500; line-height: 1.3;
+    color: #9fb6cf;
+  }
+  /* ticker */
+  .ticker {
+    height: 54px;
+    display: flex; align-items: center; gap: 18px;
+    border-top: 2px solid #28456a;
+    padding-top: 12px;
+  }
+  .tlabel {
+    font-size: 13px; font-weight: 800; letter-spacing: 2px;
+    color: #f5f2ea;
+    background: #ff5a3c; color: #071020;
+    padding: 6px 10px; border-radius: 4px; white-space: nowrap;
+  }
+  .ticks { display: flex; gap: 28px; overflow: hidden; }
+  .tick {
+    font-size: 13px; font-weight: 600; color: #9fb6cf; white-space: nowrap;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .tick i {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: #f6c453; display: inline-block;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+    
+    <header class="masthead">
+      <div class="brand">
+        <div class="title">WORLD NEWS</div>
+        <div class="kicker">GLOBAL DAILY BRIEFING</div>
+      </div>
+      <div class="dateblock">
+        <div class="weekday">FRIDAY</div>
+        <div class="date">4 DECEMBER 2026</div>
+      </div>
+    </header>
+    <main class="grid">
+      <article class="panel" style="--accent:#ff5a3c">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <rect x="0" y="84" width="160" height="36" fill="#1b3b5c"/>
+    <path d="M4 92 q10 -6 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t16 0" fill="none" stroke="#2c5886" stroke-width="3" stroke-linecap="round"/>
+    <!-- ship hull -->
+    <path d="M18 84 L120 84 L108 102 L30 102 Z" fill="#071020"/>
+    <!-- containers -->
+    <rect x="34" y="68" width="22" height="16" fill="#ff5a3c"/>
+    <rect x="58" y="68" width="22" height="16" fill="#59a6ff"/>
+    <rect x="82" y="68" width="22" height="16" fill="#f6c453"/>
+    <!-- bridge -->
+    <rect x="106" y="58" width="18" height="26" fill="#2b4f72"/>
+    <rect x="110" y="62" width="4" height="5" fill="#bcd2ea"/>
+    <rect x="116" y="62" width="4" height="5" fill="#bcd2ea"/>
+    <!-- blockade: dashed wall with buoy -->
+    <line x1="132" y1="20" x2="132" y2="100" stroke="#ff5a3c" stroke-width="4" stroke-dasharray="7 7" stroke-linecap="round"/>
+    <circle cx="132" cy="104" r="7" fill="#ff5a3c"/>
+    <rect x="129" y="98" width="6" height="8" fill="#0a1626"/>
+    <!-- drone -->
+    <g transform="translate(96 30)">
+      <rect x="-14" y="-2" width="28" height="5" rx="2.5" fill="#22344e"/>
+      <rect x="-18" y="-8" width="7" height="3" rx="1.5" fill="#22344e"/>
+      <rect x="11" y="-8" width="7" height="3" rx="1.5" fill="#22344e"/>
+      <circle cx="0" cy="2" r="3" fill="#ff5a3c"/>
+    </g></svg>
+        </div>
+        <div class="region">STRAIT OF HORMUZ</div>
+        <h2 class="headline">Fighting Hits Summer High</h2>
+        <p class="sub">Iran strikes US drones and ships; CENTCOM says it turned 163 vessels away from Iranian ports.</p>
+      </article>
+      <article class="panel" style="--accent:#59a6ff">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- flag -->
+    <rect x="18" y="14" width="3" height="50" fill="#86a0bd"/>
+    <path d="M21 14 L44 22 L21 30 Z" fill="#59a6ff"/>
+    <!-- tents -->
+    <path d="M52 96 L76 58 L100 96 Z" fill="#cdbfa6"/>
+    <path d="M76 58 L76 96" stroke="#9c8e75" stroke-width="2"/>
+    <path d="M104 96 L124 66 L144 96 Z" fill="#b7a98f"/>
+    <path d="M124 66 L124 96" stroke="#8d8068" stroke-width="2"/>
+    <!-- helmet -->
+    <g transform="translate(80 44)">
+      <path d="M-26 6 A26 22 0 0 1 26 6 Z" fill="#dfe9f5"/>
+      <rect x="-30" y="4" width="60" height="8" rx="4" fill="#b9c9de"/>
+      <rect x="-8" y="-2" width="16" height="4" rx="2" fill="#59a6ff"/>
+    </g></svg>
+        </div>
+        <div class="region">GAZA · INTERNATIONAL FORCE</div>
+        <h2 class="headline">500 Troops to Deploy</h2>
+        <p class="sub">US-led force to enter Gaza within 60 days, based at Rafah; Morocco, Kosovo and Albania join.</p>
+      </article>
+      <article class="panel" style="--accent:#ff5a3c">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- tower -->
+    <rect x="48" y="22" width="64" height="98" fill="#20405f"/>
+    <rect x="48" y="22" width="64" height="8" fill="#2b5579"/>
+    <rect x="56" y="34" width="8" height="8" fill="#9fc0e6"/><rect x="70" y="34" width="8" height="8" fill="#33517a"/><rect x="84" y="34" width="8" height="8" fill="#33517a"/><rect x="98" y="34" width="8" height="8" fill="#9fc0e6"/><rect x="56" y="50" width="8" height="8" fill="#33517a"/><rect x="70" y="50" width="8" height="8" fill="#33517a"/><rect x="84" y="50" width="8" height="8" fill="#9fc0e6"/><rect x="98" y="50" width="8" height="8" fill="#33517a"/><rect x="56" y="66" width="8" height="8" fill="#33517a"/><rect x="70" y="66" width="8" height="8" fill="#9fc0e6"/><rect x="84" y="66" width="8" height="8" fill="#33517a"/><rect x="98" y="66" width="8" height="8" fill="#33517a"/><rect x="56" y="82" width="8" height="8" fill="#9fc0e6"/><rect x="70" y="82" width="8" height="8" fill="#33517a"/><rect x="84" y="82" width="8" height="8" fill="#33517a"/><rect x="98" y="82" width="8" height="8" fill="#9fc0e6"/>
+    <!-- jagged breach on the left face -->
+    <path d="M48 58 L66 66 L60 78 L74 88 L64 98 L70 112 L48 112 Z" fill="#0a1626"/>
+    <!-- flame at breach -->
+    <path d="M56 74 q-8 -14 2 -26 q3 9 10 11 q8 -5 5 -16 q13 11 8 29 q-3 12 -15 12 q-8 0 -10 -10 z" fill="#ff5a3c"/>
+    <path d="M60 70 q-3 -8 3 -14 q1 6 6 7 q3 -3 2 -8 q6 7 4 15 q-2 6 -10 6 q-5 0 -5 -6 z" fill="#f6c453"/>
+    <!-- smoke -->
+    <circle cx="70" cy="30" r="7" fill="#3a5675" opacity="0.8"/>
+    <circle cx="84" cy="20" r="9" fill="#3a5675" opacity="0.6"/>
+    <circle cx="98" cy="12" r="11" fill="#3a5675" opacity="0.45"/></svg>
+        </div>
+        <div class="region">UKRAINE · RUSSIA</div>
+        <h2 class="headline">Third Day of Strikes</h2>
+        <p class="sub">Russian drones hit a Kyiv shopping centre; 5 dead and 31 hurt as daytime attacks enter day three.</p>
+      </article>
+      <article class="panel" style="--accent:#f6c453">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- sun -->
+    <circle cx="126" cy="26" r="14" fill="#f6c453"/>
+    <line x1="145.0" y1="26.0" x2="151.0" y2="26.0" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="139.4" y1="39.4" x2="143.7" y2="43.7" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="126.0" y1="45.0" x2="126.0" y2="51.0" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="112.6" y1="39.4" x2="108.3" y2="43.7" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="107.0" y1="26.0" x2="101.0" y2="26.0" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="112.6" y1="12.6" x2="108.3" y2="8.3" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="126.0" y1="7.0" x2="126.0" y2="1.0" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/><line x1="139.4" y1="12.6" x2="143.7" y2="8.3" stroke="#f6c453" stroke-width="3" stroke-linecap="round"/>
+    <!-- wave -->
+    <path d="M0 74 Q30 52 60 70 T120 70 T160 66 L160 120 L0 120 Z" fill="#59a6ff" opacity="0.85"/>
+    <path d="M0 88 Q34 70 68 84 T132 84 T160 82 L160 120 L0 120 Z" fill="#2b6cb0"/>
+    <!-- crest -->
+    <path d="M96 52 q16 -18 30 -6 q10 9 -2 18 q-18 10 -30 -2 q-6 -6 2 -10 z" fill="#35c9be"/>
+    <!-- thermometer -->
+    <g transform="translate(34 26)">
+      <rect x="0" y="0" width="10" height="44" rx="5" fill="#dfe9f5"/>
+      <rect x="2" y="14" width="6" height="28" rx="3" fill="#f6c453"/>
+      <circle cx="5" cy="50" r="9" fill="#f6c453"/>
+      <rect x="-3" y="-4" width="16" height="6" rx="3" fill="#dfe9f5"/>
+    </g>
+    <!-- heat arrows -->
+    <path d="M52 20 l0 10 M47 24 l10 0 M49 17 l8 8 M57 17 l-8 8" stroke="#f6c453" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="region">CLIMATE · UNITED NATIONS</div>
+        <h2 class="headline">Record El Niño Peaks</h2>
+        <p class="sub">WMO: strongest El Niño on record peaks this month and next, impacts into 2027.</p>
+      </article>
+      <article class="panel" style="--accent:#35c9be">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <line x1="96.0" y1="58.0" x2="106.0" y2="58.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="93.1" y1="69.0" x2="101.7" y2="74.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="85.0" y1="77.1" x2="90.0" y2="85.7" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="74.0" y1="80.0" x2="74.0" y2="90.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="77.1" x2="58.0" y2="85.7" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="54.9" y1="69.0" x2="46.3" y2="74.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="52.0" y1="58.0" x2="42.0" y2="58.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="54.9" y1="47.0" x2="46.3" y2="42.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="63.0" y1="38.9" x2="58.0" y2="30.3" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="74.0" y1="36.0" x2="74.0" y2="26.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="85.0" y1="38.9" x2="90.0" y2="30.3" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/><line x1="93.1" y1="47.0" x2="101.7" y2="42.0" stroke="#35c9be" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="74" cy="58" r="22" fill="#35c9be"/>
+    <circle cx="74" cy="58" r="22" fill="none" stroke="#0a1626" stroke-width="2"/>
+    <circle cx="66" cy="50" r="5" fill="#0a1626" opacity="0.35"/>
+    <circle cx="82" cy="64" r="7" fill="#0a1626" opacity="0.25"/>
+    <!-- warning triangle -->
+    <g transform="translate(126 30)">
+      <path d="M0 -20 L20 15 L-20 15 Z" fill="#f6c453" stroke="#0a1626" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="-2.5" y="-11" width="5" height="13" rx="2.5" fill="#0a1626"/>
+      <circle cx="0" cy="10" r="3" fill="#0a1626"/>
+    </g></svg>
+        </div>
+        <div class="region">DEMOCRATIC CONGO · HEALTH</div>
+        <h2 class="headline">Ebola Could Reach 11</h2>
+        <p class="sub">Models warn the DRC outbreak may spread to 11 countries, among them South Sudan and the CAR.</p>
+      </article>
+      <article class="panel" style="--accent:#59a6ff">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- mountains -->
+    <path d="M0 44 L34 20 L62 44 L92 26 L124 46 L160 30 L160 60 L0 60 Z" fill="#1d4a3a"/>
+    <path d="M28 26 L34 20 L40 26 L36 30 L32 27 Z" fill="#dfe9f5"/>
+    <path d="M86 32 L92 26 L98 32 L94 36 L90 33 Z" fill="#dfe9f5"/>
+    <!-- water -->
+    <rect x="0" y="66" width="160" height="54" fill="#1b3b5c"/>
+    <path d="M0 74 q16 -8 32 0 t32 0 t32 0 t32 0 t32 0" fill="none" stroke="#2c5886" stroke-width="3" stroke-linecap="round"/>
+    <!-- half-submerged house -->
+    <g>
+      <rect x="56" y="56" width="34" height="26" fill="#c9b391"/>
+      <path d="M52 56 L73 38 L94 56 Z" fill="#8a4a2e"/>
+      <rect x="68" y="66" width="10" height="16" fill="#5a4632"/>
+    </g>
+    <!-- landslide streak -->
+    <path d="M118 30 L140 60 L128 66 L112 40 Z" fill="#6b5638" opacity="0.9"/>
+    <!-- rain -->
+    <line x1="20" y1="66" x2="13" y2="80" stroke="#59a6ff" stroke-width="2.5" stroke-linecap="round"/><line x1="36" y1="76" x2="29" y2="90" stroke="#59a6ff" stroke-width="2.5" stroke-linecap="round"/><line x1="108" y1="66" x2="101" y2="80" stroke="#59a6ff" stroke-width="2.5" stroke-linecap="round"/><line x1="150" y1="76" x2="143" y2="90" stroke="#59a6ff" stroke-width="2.5" stroke-linecap="round"/></svg>
+        </div>
+        <div class="region">NEPAL · DISASTER</div>
+        <h2 class="headline">Flood Deaths Confirmed</h2>
+        <p class="sub">Nepal confirms thousands more dead among about 4,000 missing after August floods.</p>
+      </article>
+      <article class="panel" style="--accent:#ff5a3c">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <rect x="0" y="96" width="160" height="24" fill="#071020"/>
+    <!-- huts -->
+    <g>
+      <rect x="30" y="66" width="34" height="30" fill="#3a2c1e"/>
+      <path d="M26 66 L47 48 L68 66 Z" fill="#5a4426"/>
+      <rect x="92" y="72" width="30" height="24" fill="#33261a"/>
+      <path d="M89 72 L107 56 L125 72 Z" fill="#54401f"/>
+    </g>
+    <!-- flames -->
+    <path d="M44 66 q-10 -20 3 -36 q4 14 13 16 q9 -7 6 -22 q17 15 11 39 q-4 15 -21 15 q-11 0 -12 -12 z" fill="#ff5a3c"/>
+    <path d="M48 62 q-4 -12 4 -21 q1 9 8 11 q4 -4 2 -13 q9 9 6 23 q-2 9 -12 9 q-6 0 -8 -9 z" fill="#f6c453"/>
+    <path d="M106 72 q-8 -16 3 -30 q3 12 11 13 q8 -6 5 -18 q14 13 9 32 q-4 13 -17 13 q-9 0 -11 -10 z" fill="#ff5a3c"/>
+    <!-- smoke -->
+    <circle cx="48" cy="22" r="8" fill="#3a5675" opacity="0.7"/>
+    <circle cx="60" cy="12" r="11" fill="#3a5675" opacity="0.5"/>
+    <circle cx="110" cy="30" r="7" fill="#3a5675" opacity="0.6"/></svg>
+        </div>
+        <div class="region">INDONESIA · PAPUA</div>
+        <h2 class="headline">38 Killed in Unrest</h2>
+        <p class="sub">Violence around protests marking Papua’s 1961 independence declaration; Jayapura burns.</p>
+      </article>
+      <article class="panel" style="--accent:#f6c453">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- pediment -->
+    <path d="M34 30 L80 12 L126 30 Z" fill="#f6c453"/>
+    <rect x="30" y="30" width="100" height="6" fill="#c9a23c"/>
+    <!-- columns -->
+    
+      <rect x="36" y="36" width="12" height="6" fill="#c9a23c"/>
+      <rect x="37" y="42" width="10" height="52" fill="#e8ddc4"/>
+      <rect x="35" y="94" width="14" height="6" fill="#c9a23c"/>
+      <rect x="56" y="36" width="12" height="6" fill="#c9a23c"/>
+      <rect x="57" y="42" width="10" height="52" fill="#e8ddc4"/>
+      <rect x="55" y="94" width="14" height="6" fill="#c9a23c"/>
+      <rect x="76" y="36" width="12" height="6" fill="#c9a23c"/>
+      <rect x="77" y="42" width="10" height="52" fill="#e8ddc4"/>
+      <rect x="75" y="94" width="14" height="6" fill="#c9a23c"/>
+      <rect x="96" y="36" width="12" height="6" fill="#c9a23c"/>
+      <rect x="97" y="42" width="10" height="52" fill="#e8ddc4"/>
+      <rect x="95" y="94" width="14" height="6" fill="#c9a23c"/>
+      <rect x="116" y="36" width="12" height="6" fill="#c9a23c"/>
+      <rect x="117" y="42" width="10" height="52" fill="#e8ddc4"/>
+      <rect x="115" y="94" width="14" height="6" fill="#c9a23c"/>
+    <!-- steps -->
+    <rect x="28" y="100" width="104" height="6" fill="#b09a58"/>
+    <rect x="22" y="106" width="116" height="8" fill="#9c8546"/>
+    <!-- ballot tick -->
+    <g transform="translate(80 66)">
+      <circle cx="0" cy="0" r="17" fill="#f6c453"/>
+      <path d="M-8 0 L-2 7 L10 -8" fill="none" stroke="#0a1626" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g></svg>
+        </div>
+        <div class="region">INDIA · PARLIAMENT</div>
+        <h2 class="headline">Map to Be Redrawn</h2>
+        <p class="sub">Parliament passes bills to expand the lower house to ~850 seats and redraw constituencies.</p>
+      </article>
+      <article class="panel" style="--accent:#54c97a">
+        <div class="art">
+          <svg viewBox="0 0 160 120" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid meet">
+    <!-- baseline -->
+    <line x1="16" y1="104" x2="144" y2="104" stroke="#35557a" stroke-width="3" stroke-linecap="round"/>
+    
+      <line x1="43" y1="24" x2="43" y2="52" stroke="#54c97a" stroke-width="2.5"/>
+      <rect x="34" y="30" width="18" height="16" rx="2" fill="#54c97a"/>
+      <line x1="65" y1="38" x2="65" y2="64" stroke="#54c97a" stroke-width="2.5"/>
+      <rect x="56" y="44" width="18" height="14" rx="2" fill="#54c97a"/>
+      <line x1="87" y1="52" x2="87" y2="76" stroke="#ff5a3c" stroke-width="2.5"/>
+      <rect x="78" y="58" width="18" height="12" rx="2" fill="#ff5a3c"/>
+      <line x1="109" y1="66" x2="109" y2="92" stroke="#ff5a3c" stroke-width="2.5"/>
+      <rect x="100" y="72" width="18" height="14" rx="2" fill="#ff5a3c"/>
+      <line x1="131" y1="78" x2="131" y2="102" stroke="#ff5a3c" stroke-width="2.5"/>
+      <rect x="122" y="84" width="18" height="12" rx="2" fill="#ff5a3c"/>
+    <!-- falling trend arrow -->
+    <path d="M30 40 L118 96" stroke="#f5f2ea" stroke-width="3" stroke-dasharray="6 6" stroke-linecap="round" opacity="0.85"/>
+    <path d="M112 88 L120 98 L106 100 Z" fill="#f5f2ea"/>
+    <!-- padlock -->
+    <g transform="translate(126 34)">
+      <rect x="-13" y="-2" width="26" height="20" rx="4" fill="#071020" stroke="#54c97a" stroke-width="3"/>
+      <path d="M-8 -2 L-8 -10 A8 8 0 0 1 8 -10 L8 -2" fill="none" stroke="#54c97a" stroke-width="4"/>
+      <circle cx="0" cy="7" r="3.5" fill="#54c97a"/>
+      <rect x="-1.5" y="8" width="3" height="7" fill="#54c97a"/>
+    </g></svg>
+        </div>
+        <div class="region">WASHINGTON · TECH</div>
+        <h2 class="headline">Crypto Plunges on AI Alert</h2>
+        <p class="sub">Bitcoin sinks about 13% to a two-year low after NSA/CISA warn AI may weaken encryption.</p>
+      </article></main>
+    
+    <footer class="ticker">
+      <span class="tlabel">ALSO TODAY</span>
+      <div class="ticks"><span class="tick"><i></i>RUSSIA: Envoys summoned over Ukraine call row.</span><span class="tick"><i></i>HAITI: Gang-held power site retaken.</span></div>
+    </footer>
+  </div>
+</body>
+</html>
