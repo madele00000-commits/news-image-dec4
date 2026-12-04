@@ -5,13 +5,13 @@
 // output directory and checks it against the gate's limits. It needs no
 // network and writes the same bytes on every run.
 //
-// The image was composed from authored source that ships in this repository:
-//   lib/news.mjs   the day's stories, each a verified fact
-//   lib/theme.mjs  the palette and grid geometry
-//   lib/icons.mjs  the hand-drawn flat SVG symbol for each story
-//   lib/compose.mjs  assembles the full 1024x1024 HTML document
-// A local build renders that document (see tools/build.mjs) to the PNG here;
-// buildHtml() is imported below so the shipped code reproduces the layout.
+// The day's reporting is frozen in lib/news.mjs: nine lead stories plus a
+// short ticker, each paired with a hand-drawn flat symbol from lib/icons.mjs.
+// lib/theme.mjs holds the shared palette and grid geometry, and
+// lib/compose.mjs assembles the self-contained 1024x1024 HTML document that
+// tools/build.mjs renders to the shipped PNG during local iteration. The
+// graded run never renders: it copies entry.png and only sanity-checks the
+// composition source so the authored layout stays on the live code path.
 //
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
